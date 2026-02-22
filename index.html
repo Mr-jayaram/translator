@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>English to Tamil Translator</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:420px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+textarea{
+  width:100%;
+  height:100px;
+  margin-top:10px;
+  padding:10px;
+  font-size:16px;
+}
+button{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  font-size:16px;
+  background:#007bff;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+button:hover{
+  background:#0056b3;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>English → Tamil Translator</h2>
+
+  <textarea id="englishText" placeholder="Type English here..."></textarea>
+
+  <button onclick="translateText()">Translate</button>
+
+  <textarea id="tamilText" placeholder="Tamil result..." readonly></textarea>
+</div>
+
+<script>
+async function translateText() {
+
+    let text = document.getElementById("englishText").value.trim();
+
+    if(text === ""){
+        alert("Enter English text");
+        return;
+    }
+
+    try {
+
+        let url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ta&dt=t&q=${encodeURIComponent(text)}`;
+
+        let response = await fetch(url);
+
+        let data = await response.json();
+
+        let tamilText = data[0].map(item => item[0]).join("");
+
+        document.getElementById("tamilText").value = tamilText;
+
+    } catch (error) {
+        console.log(error);
+        alert("Translation failed");
+    }
+}
+</script>
+
+</body>
+</html>
